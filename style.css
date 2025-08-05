@@ -459,3 +459,25 @@ body {
     position: absolute;
     left: -105px;
 }
+
+/*===========================*/
+/*           types           */
+/*===========================*/
+.type {
+    color: white;
+    text-shadow: var(--text-shadow);
+    letter-spacing: 2px;
+    display: inline-block;
+    padding: 6px 10px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    cursor: default;
+    transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.type:hover {
+    transform: scale(1.04);
+}
