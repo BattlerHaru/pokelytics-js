@@ -693,3 +693,114 @@ body {
     color: #4e4e4e;
     font-size: 1.1rem;
 }
+
+/*===========================*/
+/*       table__damages      */
+/*===========================*/
+
+.table__damages {
+    width: 800px;
+    height: 450px;
+    border: 4px solid #4e4e4e;
+    padding: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--interface-border-windows-secondary);
+}
+
+.table__damages .text_title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: start;
+    margin-left: 15px;
+    width: 160px;
+    height: 30px;
+    margin-top: -5px;
+    text-transform: uppercase;
+    color: white;
+    font-weight: bold;
+    text-shadow: var(--text-shadow);
+    font-family: "VT323", monospace;
+    font-size: 2.2rem;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            transparent 20%,
+            #a4a4a4 20%,
+            #a4a4a4 80%,
+            transparent 80%);
+    border-radius: 50px;
+}
+
+.table__damages table {
+    font-family: monospace;
+    background: #fff;
+    border-collapse: collapse;
+    width: calc(800px - 12px - 30px);
+    height: calc(400px - 12px - 30px);
+    background-color: #ffffff;
+    border: 4px solid #606978;
+    box-shadow: 0 0 0 6px #FFF;
+}
+
+.table__damages thead {
+    background-color: #ffd13b;
+    background-color: var(--interface-header-bg-secondary);
+}
+
+.table__damages thead th {
+    text-align: center;
+    padding: 8px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: var(--text-shadow);
+    border-left: 1px solid #606978;
+}
+
+.table__damages tbody {
+    background-color: #f3f4f6;
+}
+
+.table__damages tbody tr {
+    transition: background 0.2s ease-in-out;
+    cursor: pointer;
+    text-wrap: pretty;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+    font-family: consolas;
+}
+
+.table__damages tbody tr:hover {
+    background-color: #fceec0;
+}
+
+.table__damages td {
+    padding: 8px;
+    font-size: 1.2rem;
+    color: #4e4e4e;
+    text-align: center;
+    border: 2px solid #606978;
+}
+
+.table__damages th:last-child,
+.table__damages td:last-child {
+    border-right: none;
+}
+
+.table__damages table .type {
+    font-size: .85rem;
+}
+
+.table__damages table .type:hover {
+    transform: none;
+}
