@@ -208,3 +208,38 @@ const getTypeEffectiveness = (dataTypes, allTypes) => {
 
   return result;
 };
+
+const categorizeMultipliers = (effectiveness) => {
+  const categories = [
+    { name: "superWeek", types: [] },
+    { name: "weak", types: [] },
+    { name: "normalDamage", types: [] },
+    { name: "resistant", types: [] },
+    { name: "superResistant", types: [] },
+    { name: "inmune", types: [] },
+  ];
+
+  for (const [type, value] of Object.entries(effectiveness)) {
+    const category =
+      value === 4
+        ? "superWeek"
+        : value === 2
+        ? "weak"
+        : value === 1
+        ? "normalDamage"
+        : value === 0.5
+        ? "resistant"
+        : value === 0.25
+        ? "superResistant"
+        : value === 0
+        ? "inmune"
+        : null;
+
+    if (category) {
+      const entry = categories.find((c) => c.name === category);
+      entry.types.push(type);
+    }
+  }
+
+  return categories;
+};
