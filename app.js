@@ -276,3 +276,52 @@ const renderTable = async (types = []) => {
     });
   });
 };
+
+const printData = (data) => {
+  const txt_id = document.getElementById("txt_id");
+  const txt_name = document.querySelectorAll(".txt_name");
+  const txt_alias = document.getElementById("txt_alias");
+  const txt_containerTypes = document.querySelector(".txt__types_container");
+  const txt_containerAbilities = document.querySelector(
+    ".txt__abilities_container"
+  );
+  const txt_desc = document.getElementById("txt_desc");
+  const img = document.getElementById("img");
+  const txt_height = document.getElementById("txt_height");
+  const txt_weight = document.getElementById("txt_weight");
+  const txt_gen = document.getElementById("txt_gen");
+
+  txt_id.textContent = data.id;
+
+  txt_name.forEach((el, i) => {
+    el.textContent = data.name;
+  });
+
+  txt_alias.textContent = data.alias;
+
+  txt_containerTypes.innerHTML = "";
+  data.types.forEach((type) => {
+    const span = document.createElement("span");
+    span.textContent = type;
+    span.classList.add("type", type);
+    txt_containerTypes.appendChild(span);
+  });
+
+  txt_containerAbilities.innerHTML = "";
+  data.abilities.forEach((ability) => {
+    const span = document.createElement("span");
+    span.textContent = ability.name;
+    span.classList.add("ability");
+    if (ability.is_hidden) span.classList.add("ability_hidden");
+    txt_containerAbilities.appendChild(span);
+  });
+
+  txt_desc.textContent = data.desc;
+
+  img.src = data.img;
+
+  txt_height.textContent = `${data.height} mts`;
+  txt_weight.textContent = `${data.weight} kg`;
+
+  txt_gen.textContent = data.gen;
+};
