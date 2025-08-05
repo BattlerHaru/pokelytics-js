@@ -243,3 +243,36 @@ const categorizeMultipliers = (effectiveness) => {
 
   return categories;
 };
+
+const renderTable = async (types = []) => {
+  const dataTypes = await getDataTypes();
+
+  if (!dataTypes) {
+    return;
+  }
+
+  let typeEffectiveness = getTypeEffectiveness(types, dataTypes);
+
+  const categories = categorizeMultipliers(typeEffectiveness);
+
+  const rows = document.querySelectorAll("#table_damages tr");
+
+  categories.forEach((category, index) => {
+    const td = rows[index]?.querySelector("td:nth-child(3)");
+    if (!td) return;
+
+    td.innerHTML = "";
+
+    if (category.types.length === 0) {
+      td.textContent = "None";
+      return;
+    }
+
+    category.types.forEach((type) => {
+      const span = document.createElement("span");
+      span.className = `type ${type}`;
+      span.textContent = type;
+      td.appendChild(span);
+    });
+  });
+};
