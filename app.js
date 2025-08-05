@@ -1,3 +1,5 @@
+const changeBtn = document.getElementById("btn_change");
+
 const dataTempTypes = "/data/types.json";
 
 const tempID = 985;
@@ -338,3 +340,18 @@ const printAllData = async (dataBuild) => {
 };
 
 await printAllData(dataBuiltResult);
+
+changeBtn.addEventListener("click", () => {
+  const img = document.querySelector(".slider__img");
+  const stats = document.querySelector(".slider__stats");
+
+  const showingImg = getComputedStyle(img).display !== "none";
+
+  if (showingImg) {
+    img.style.display = "none";
+    stats.style.display = "block";
+  } else {
+    img.style.display = "flex";
+    stats.style.display = "none";
+  }
+});
