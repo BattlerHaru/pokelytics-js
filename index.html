@@ -6,5 +6,84 @@
     <link rel="stylesheet" href="style.css" />
     <title>Pokelytics-JS</title>
   </head>
-  <body></body>
+  <body>
+    <div class="main">
+      <div class="main__container">
+        <div class="header__container">
+          <span class="header-1">Stats & Types</span>
+          <span class="header-2"><i>&nbsp;</i><i>&nbsp;</i></span>
+          <span id="txt_gen" class="header-3">GEN II</span>
+        </div>
+        <div class="card__container">
+          <div class="profile__container">
+            <div class="profile__info">
+              <h2 id="txt_id">0000</h2>
+              <h2 class="txt_name">Lorem Ipsum</h2>
+            </div>
+            <div class="profile__slider-img-to-stats">
+              <div class="slider__img">
+                <img
+                  id="img"
+                  src="https://picsum.photos/250/250"
+                  alt="Random image from Picsum"
+                  width="250"
+                  height="250"
+                />
+              </div>
+              <div class="slider__stats">
+                <canvas id="chart" width="300" height="300"></canvas>
+              </div>
+            </div>
+            <div class="profile__sizes">
+              <span id="txt_height">999.99mts</span>
+              <span id="btn_change">&#8594;</span>
+              <span id="txt_weight">9999.99kg</span>
+            </div>
+          </div>
+          <div class="details__container">
+            <div class="details__basic">
+              <div class="details_box">
+                <span class="text_title">name</span>
+                <span class="txt_name">Lorem Ipsum</span>
+              </div>
+              <div class="details_box">
+                <span class="text_title">alias</span>
+                <span id="txt_alias">Lorem Ipsum</span>
+              </div>
+              <div class="details_box">
+                <span class="text_title">types</span>
+                <div class="txt__types_container">
+                  <span class="type ghost">Lorem</span>
+                  <span class="type grass">Lorem</span>
+                </div>
+              </div>
+            </div>
+            <div class="details__abilities">
+              <span class="text_title">abilities</span>
+              <div class="txt__abilities_container">
+                <span class="ability">Lorem Ipsum</span>
+                <span class="ability">Lorem Ipsum</span>
+                <span class="ability">Lorem Ipsum</span>
+                <span class="ability ability_hidden">Lorem Ipsum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="desc__container">
+          <div class="desc_box">
+            <span class="text_title">description</span>
+            <div class="desc_text">
+              <p id="txt_desc">
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                Voluptas, incidunt, repudiandae nesciunt soluta neque
+                reprehenderit tempora labore ipsam iste, temporibus voluptatum
+                nam aliquam culpa vitae. Deserunt unde suscipit officia
+                excepturi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
