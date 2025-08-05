@@ -53,6 +53,9 @@
             #eee 32px);
     --interface-profile-img-shadow: rgba(255, 255, 255, 0.6);
     --interface-border-windows-secondary: #f2e3cc;
+
+    --interface-details-bg: #eee0ca;
+    --interface-details-boxes: #f8f0e8;
 }
 
 * {
@@ -483,7 +486,7 @@ body {
 }
 
 /*===========================*/
-/*    details__container     */
+/*    details__abilities     */
 /*===========================*/
 
 .details__abilities {
@@ -587,4 +590,106 @@ body {
     100% {
         left: 100%;
     }
+}
+
+/*===========================*/
+/*      desc__container      */
+/*===========================*/
+
+.desc__container {
+    width: 800px;
+    height: 140px;
+    background: var(--interface-info-container-bg);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.desc__container::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 2px);
+    top: 0;
+    left: 0;
+    border-left: 10px solid var(--interface-border-windows-secondary);
+    z-index: 2;
+}
+
+.desc_box {
+    width: 94%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.desc_box>.text_title {
+    display: flex;
+    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 30px;
+    text-transform: uppercase;
+    color: white;
+    font-weight: bold;
+    text-shadow: var(--text-shadow);
+    font-family: "VT323", monospace;
+    font-size: 2.2rem;
+    position: relative;
+    z-index: 1;
+    padding-left: 10px;
+}
+
+.desc_box>.text_title::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    width: 100%;
+    height: 60%;
+    top: 24%;
+    background-color: #a4a4a4;
+    border-radius: 4px;
+    z-index: -1;
+}
+
+.desc_text {
+    display: grid;
+    justify-content: start;
+    align-items: center;
+    margin-top: -22px;
+    margin-left: -5px;
+    padding: 20px 10px;
+    padding-top: 28px;
+    padding-right: 20px;
+    border-radius: 10px;
+    height: 100px;
+    width: 100%;
+    align-self: start;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.desc_text p {
+    height: 100%;
+    width: 95%;
+    text-align: left;
+    text-wrap: pretty;
+    background-image: repeating-linear-gradient(to bottom,
+            #0074d9 0px,
+            #0074d9 1px,
+            transparent 1px,
+            /* transparent 1.2lh); lh not support yet */
+            transparent calc(1.2em));
+    background-position: 0 20px;
+    /* background-size: 120% 1.2lh; lh not support yet */
+    background-size: 120% calc(1.2em);
+    line-height: 1.2lh;
+    margin-block: 1.2lh;
+    letter-spacing: 0.3px;
+    color: #4e4e4e;
+    font-size: 1.1rem;
 }
