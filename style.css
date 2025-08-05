@@ -56,6 +56,14 @@
 
     --interface-details-bg: #eee0ca;
     --interface-details-boxes: #f8f0e8;
+
+    --chart-hexagon-external: #ccc;
+    --chart-hexagon-inside: #ddd;
+    --chart-hexagon: rgba(0, 150, 255, 0.5);
+    --chart-hexagon-line: #0096ff;
+    --chart-text: #000;
+    --chart-text-font: 20px sans-serif;
+    --chart-text-size: 20;
 }
 
 * {

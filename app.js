@@ -61,3 +61,106 @@ const buildData = async (id = "25") => {
     gen: dataSpecie.generation.name,
   };
 };
+
+const judge = (stats) => {
+  const canvas = document.getElementById("chart");
+
+  const ctx = canvas.getContext("2d");
+
+  const colorHexagonExternal = getComputedStyle(canvas).getPropertyValue(
+    "--chart-hexagon-external"
+  );
+  const colorInside = getComputedStyle(canvas).getPropertyValue(
+    "--chart-hexagon-inside"
+  );
+  const colorHexagonChart =
+    getComputedStyle(canvas).getPropertyValue("--chart-hexagon");
+  const colorHexagonChartLine = getComputedStyle(canvas).getPropertyValue(
+    "--chart-hexagon-line"
+  );
+  const colorHexagonText =
+    getComputedStyle(canvas).getPropertyValue("--chart-text");
+  const textFontHexagon =
+    getComputedStyle(canvas).getPropertyValue("--chart-text-font");
+  const charTextSize =
+    getComputedStyle(canvas).getPropertyValue("--chart-text-size");
+
+  const center = { x: canvas.width / 2, y: canvas.height / 2 };
+
+  const radius = 100;
+  const maxStat = 255;
+  const sides = stats.length;
+
+  // Base Hexagon
+  ctx.beginPath();
+  for (let i = 0; i < sides; i++) {
+    const angle = ((Math.PI * 2) / sides) * i - Math.PI / 2;
+    const x = center.x + radius * Math.cos(angle);
+    const y = center.y + radius * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+
+  ctx.closePath();
+  ctx.strokeStyle = colorHexagonExternal.trim();
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Center Lines
+  for (let i = 0; i < sides; i++) {
+    const angle = ((Math.PI * 2) / sides) * i - Math.PI / 2;
+    const x = center.x + radius * Math.cos(angle);
+    const y = center.y + radius * Math.sin(angle);
+    ctx.beginPath();
+    ctx.moveTo(center.x, center.y);
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = colorInside.trim();
+
+    ctx.stroke();
+  }
+
+  // Polygon Stats
+  ctx.beginPath();
+  for (let i = 0; i < sides; i++) {
+    const val = stats[i].base / maxStat;
+    const angle = ((Math.PI * 2) / sides) * i - Math.PI / 2;
+    const x = center.x + radius * val * Math.cos(angle);
+    const y = center.y + radius * val * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+
+  ctx.closePath();
+  ctx.fillStyle = colorHexagonChart.trim();
+  ctx.fill();
+  ctx.strokeStyle = colorHexagonChartLine.trim();
+  ctx.stroke();
+
+  // Tags: Name - Top / Value - Down
+  ctx.fillStyle = colorHexagonText.trim();
+  ctx.font = textFontHexagon.trim();
+  for (let i = 0; i < sides; i++) {
+    const angle = ((Math.PI * 2) / sides) * i - Math.PI / 2;
+    const x = center.x + (radius + 20) * Math.cos(angle);
+    const y = center.y + (radius + 20) * Math.sin(angle);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    let twoLines = false;
+
+    // Name
+    const lines = stats[i].name.split("-");
+    lines.forEach((line, idx) => {
+      ctx.fillText(line.toUpperCase(), x, y - 8 + idx * charTextSize * 1.1);
+    });
+    // ctx.fillText(stats[i].name, x, y - 8);
+
+    let nameHeight = "";
+    if (lines.length >= 2) {
+      nameHeight = lines.length * charTextSize * 0.75;
+    } else {
+      nameHeight = lines.length * charTextSize * 0.4;
+    }
+    // Value
+    ctx.fillText(stats[i].base, x, y + 8 + nameHeight);
+  }
+};
