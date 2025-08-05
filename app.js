@@ -325,3 +325,16 @@ const printData = (data) => {
 
   txt_gen.textContent = data.gen;
 };
+
+const dataBuiltResult = await buildData(tempID);
+
+const printAllData = async (dataBuild) => {
+  if (!dataBuild) {
+    return;
+  }
+  printData(dataBuiltResult);
+  judge(dataBuiltResult.stats);
+  await renderTable(dataBuiltResult.types);
+};
+
+await printAllData(dataBuiltResult);
