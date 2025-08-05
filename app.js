@@ -1,3 +1,5 @@
+const dataTempTypes = "/data/types.json";
+
 const tempID = 985;
 
 const getData = async (id = "25") => {
@@ -162,5 +164,15 @@ const judge = (stats) => {
     }
     // Value
     ctx.fillText(stats[i].base, x, y + 8 + nameHeight);
+  }
+};
+
+const getDataTypes = async () => {
+  try {
+    const res = await fetch(dataTempTypes);
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error(err);
   }
 };
