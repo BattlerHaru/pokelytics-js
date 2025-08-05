@@ -176,3 +176,35 @@ const getDataTypes = async () => {
     console.error(err);
   }
 };
+
+const getTypeEffectiveness = (dataTypes, allTypes) => {
+  const result = {};
+
+  Object.keys(allTypes).forEach((type) => {
+    result[type] = 1;
+  });
+
+  dataTypes.filter(Boolean).forEach((baseType) => {
+    const relations = allTypes[baseType];
+    if (!relations) return;
+
+    const extractName = (t) => (typeof t === "string" ? t : t.name);
+
+    relations.double_damage_from.forEach((t) => {
+      const name = extractName(t);
+      result[name] *= 2;
+    });
+
+    relations.half_damage_from.forEach((t) => {
+      const name = extractName(t);
+      result[name] *= 0.5;
+    });
+
+    relations.no_damage_from.forEach((t) => {
+      const name = extractName(t);
+      result[name] *= 0;
+    });
+  });
+
+  return result;
+};
